@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Confirm Delete — NotesApp{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="edit-section container">
+  <div class="top-row">
+    <h2 class="page-title">Delete Note</h2>
+  </div>
+
+  <div class="edit-card register-card">
+    <h3 class="card-title">Are you sure?</h3>
+    <p class="card-sub">This action will permanently delete the note.</p>
+
+    <div class="form-actions">
+      <a href="{{ url_for('dashboard') }}" class="btn cancel-btn">Cancel</a>
+      <a href="{{ url_for('delete_note', note_id=note_id) }}" class="btn small-outline danger">Delete</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

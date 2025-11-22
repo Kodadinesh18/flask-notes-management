@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Login Page{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+{% endblock %}
+
+{% block content %}
+<!-- Login Section -->
+<section class="login-section">
+  <div class="login-card">
+    <h2>Welcome Back</h2>
+    <p>Login to manage your notes efficiently</p>
+
+    <!-- ✅ Alert Messages -->
+    {% if success %}
+      <div class="alert alert-success">{{ success }}</div>
+    {% elif error %}
+      <div class="alert alert-error">{{ error }}</div>
+    {% endif %}
+
+    <form action="/login" method="POST" class="login-form">
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Enter your password" required>
+      </div>
+
+      <button type="submit" class="btn">Login</button>
+
+      <div class="links">
+        <a href="/forgetpassword">Forgot Password?</a>
+        <p>Don’t have an account? <a href="/register">Register</a></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ✅ Auto-hide success message after 2.5s -->
+{% if success %}
+<script>
+  setTimeout(() => {
+    const alertBox = document.querySelector('.alert-success');
+    if (alertBox) alertBox.style.display = 'none';
+  }, 2500);
+</script>
+{% endif %}
+{% endblock %}

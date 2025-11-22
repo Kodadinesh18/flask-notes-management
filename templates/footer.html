@@ -1,0 +1,65 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}NotesApp{% endblock %}</title>
+
+    <!-- Font Awesome (Needed for social icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Global CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<footer class="footer">
+    <div class="footer-container">
+
+        <div class="footer-section about">
+            <h3>Notes Management System</h3>
+            <p>
+                A secure and organized platform to store and manage your notes easily.
+                Trusted by students and professionals for daily productivity.
+            </p>
+        </div>
+
+        <div class="footer-section quick-links">
+            <h4>Quick Links</h4>
+            <ul>
+                <li>Home</li>
+                <li>Login</li>
+                <li>Register</li>
+                <li>About</li>
+            </ul>
+        </div>
+
+        <div class="footer-section support">
+            <h4>Support</h4>
+            <p>Need help? We are always ready to assist you.</p>
+            <p><strong>Email:</strong> support@notes.com</p>
+        </div>
+
+        <div class="footer-section location">
+            <h4>Our Location</h4>
+            <p>
+                Near Tech Park, Hyderabad, Telangana<br>
+                India - 500081
+            </p>
+        </div>
+
+        <div class="footer-section social">
+            <h4>Follow Us</h4>
+            <div class="social-links">
+                <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2025 Notes Management System. All Rights Reserved.
+    </div>
+</footer>

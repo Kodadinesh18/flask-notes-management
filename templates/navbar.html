@@ -1,0 +1,124 @@
+<nav class="navbar">
+  <!-- Left: Logo -->
+  <div class="logo">
+    {% if request.endpoint == 'dashboard' %}
+  <a href="#" class="brand" onclick="return false;">NotesManager</a>
+{% else %}
+  <a href="{{ url_for('home') }}" class="brand">NotesManager</a>
+{% endif %}
+
+  </div>
+
+  <!-- Right: nav links + profile -->
+  <ul class="nav-links">
+    {% set logged_in = session.get('Verified Login') %}
+    {% set on_dashboard = (request.endpoint == 'dashboard') or (request.path.startswith('/dashboard')) %}
+
+    {% if not logged_in %}
+      <li><a href="{{ url_for('login') }}">Login</a></li>
+      <li><a href="{{ url_for('register') }}">Register</a></li>
+    {% else %}
+      {% if not on_dashboard %}
+        <li><span style="color:#38bdf8;">Welcome, {{ session.get('name') }}</span></li>
+      {% endif %}
+
+      <!-- Logout always visible on right -->
+      <li><a href="{{ url_for('logout') }}">Logout</a></li>
+
+      <!-- Profile icon (right-most) -->
+      <li class="nav-right">
+        <button id="profileToggle" class="profile-icon" aria-expanded="false" title="Open profile">
+          <span class="profile-initial">{{ (session.get('name') or 'U')[0]|upper }}</span>
+        </button>
+      </li>
+    {% endif %}
+  </ul>
+</nav>
+
+{% if session.get('user_id') %}
+<!-- Profile slider (off-canvas) -->
+<div id="profileSlider" class="profile-slider" aria-hidden="true">
+  <div class="profile-slider-content">
+    <button id="profileClose" class="profile-close" aria-label="Close profile">&times;</button>
+
+    <div class="profile-header">
+      <div class="profile-circle">{{ (session.get('name') or 'U')[0]|upper }}</div>
+      <div class="profile-meta">
+        <h4>{{ session.get('name') or 'User' }}</h4>
+        <p class="muted">{{ session.get('email') or '' }}</p>
+      </div>
+    </div>
+
+    <div class="profile-section">
+      <label class="label">Two-Step Verification</label>
+      <form id="twoStepForm" action="{{ url_for('toggle_two_step') }}" method="post">
+        <input type="hidden" name="two_step" id="two_step_input" value="{{ '1' if session.get('two_step') else '0' }}">
+        <div class="two-step-row" style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="muted">Require OTP on login</span>
+          <label class="switch">
+            <input id="two_step_toggle" type="checkbox" {% if session.get('two_step') %}checked{% endif %}>
+            <span class="slider round"></span>
+          </label>
+        </div>
+        <div style="margin-top:12px;">
+          <button type="submit" class="btn small">Save</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="profile-section">
+      <a href="{{ url_for('logout') }}" class="btn small outline" style="display:inline-block;margin-top:8px;">Logout</a>
+    </div>
+  </div>
+</div>
+
+<!-- Inline JS (unchanged logic) -->
+<script>
+  (function(){
+    const btn = document.getElementById('profileToggle');
+    const slider = document.getElementById('profileSlider');
+    const closeBtn = document.getElementById('profileClose');
+    const twoToggle = document.getElementById('two_step_toggle');
+    const hiddenInput = document.getElementById('two_step_input');
+
+    if(btn && slider){
+      btn.addEventListener('click', ()=> {
+        slider.classList.add('open');
+        slider.setAttribute('aria-hidden','false');
+        btn.setAttribute('aria-expanded','true');
+      });
+    }
+    if(closeBtn && slider){
+      closeBtn.addEventListener('click', ()=> {
+        slider.classList.remove('open');
+        slider.setAttribute('aria-hidden','true');
+        if(btn) btn.setAttribute('aria-expanded','false');
+      });
+    }
+
+    if(twoToggle && hiddenInput){
+      twoToggle.addEventListener('change', () => {
+        hiddenInput.value = twoToggle.checked ? '1' : '0';
+        fetch("{{ url_for('toggle_two_step') }}", {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'X-Requested-With': 'XMLHttpRequest' },
+          body: new URLSearchParams({ two_step: hiddenInput.value })
+        }).then(r => r.json()).then(data => {
+          if (data && typeof data.two_step !== 'undefined') {
+            twoToggle.checked = !!data.two_step;
+            hiddenInput.value = data.two_step ? '1' : '0';
+          }
+        }).catch(err => console.error('Toggle failed', err));
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if(e.key === 'Escape' && slider && slider.classList.contains('open')){
+        slider.classList.remove('open');
+        slider.setAttribute('aria-hidden','true');
+        if(btn) btn.setAttribute('aria-expanded','false');
+      }
+    });
+  })();
+</script>
+{% endif %}

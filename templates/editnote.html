@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Edit Note — NotesManager{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/editnote.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="container edit-section">
+  <div class="top-row">
+    <h1 class="page-title">Edit Note</h1>
+    <div class="user-info">Hello, {{ session.get('name') or session.get('uname') or 'User' }}</div>
+  </div>
+
+  <div class="edit-card">
+    <div class="card-header">
+      <h2 class="card-title">Update your note</h2>
+      <p class="card-sub">Make your changes below and click <strong>Save</strong>.</p>
+    </div>
+
+    <form method="POST" action="{{ url_for('edit_note', note_id=note.id) }}" class="edit-form">
+      <label for="content" class="sr-only">Note content</label>
+      <textarea id="content" name="content" class="edit-textarea" rows="8" required>{{ note.content }}</textarea>
+
+      <div class="form-actions">
+        <a href="{{ url_for('dashboard') }}" class="btn btn-outline">Cancel</a>
+        <button type="submit" class="btn btn-primary">Save</button>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}

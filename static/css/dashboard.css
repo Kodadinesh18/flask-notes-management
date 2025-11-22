@@ -1,0 +1,209 @@
+/* Dashboard layout & notes styles for NotesManager */
+
+/* Container */
+.dashboard-container {
+  max-width: 1200px;
+  margin: 28px auto;
+  padding: 0 20px;
+}
+
+/* Header */
+.dashboard-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+.page-title {
+  margin: 0;
+  color: #e6eef8;
+  font-size: 1.4rem;
+}
+.small-greeting {
+  margin: 6px 0 0 0;
+  color: #94a3b8;
+  font-size: 0.95rem;
+}
+
+/* Grid layout: left notes + right panel */
+.dashboard-layout {
+  display: grid;
+  grid-template-columns: 1fr 360px; /* left flexible, right fixed */
+  gap: 24px;
+  align-items: start;
+}
+
+/* Notes column card */
+.notes-card {
+  background: rgba(15,23,42,0.82);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 8px 30px rgba(2,6,23,0.6);
+  border: 1px solid rgba(255,255,255,0.03);
+}
+
+/* Notes header */
+.notes-card-header h3 {
+  margin: 0 0 12px 0;
+  color: #cbd5e1;
+  font-size: 1rem;
+}
+
+/* Scrollable wrapper */
+.notes-wrapper {
+  max-height: calc(100vh - 260px); /* adjust if navbar/footer sizes change */
+  overflow-y: auto;
+  padding-right: 8px; /* space so last column isn't hidden by scrollbar */
+}
+
+/* Grid of notes inside the scrollable wrapper */
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+/* Single note item */
+.note-item {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.12));
+  border-radius: 10px;
+  padding: 14px;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 8px 18px rgba(2,6,23,0.5);
+  border: 1px solid rgba(255,255,255,0.02);
+}
+
+/* Note content */
+.note-title {
+  margin: 0 0 8px 0;
+  font-size: 1rem;
+  color: #f1f5f9;
+  font-weight: 700;
+}
+.note-text {
+  margin: 0;
+  color: #e6eef8;
+  font-size: 0.95rem;
+  line-height: 1.35;
+  white-space: pre-wrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+}
+
+/* Note footer */
+.note-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  gap: 8px;
+  color: #94a3b8;
+  font-size: 0.85rem;
+}
+.note-actions {
+  display: flex;
+  gap: 8px;
+}
+.note-action {
+  text-decoration: none;
+  font-weight: 600;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: transparent;
+  color: #cbd5e1;
+}
+.note-action.edit { outline: none; }
+.note-action.delete { color: #fda4af; }
+
+/* Empty notes fallback */
+.empty-notes {
+  padding: 36px;
+  text-align: center;
+  color: #94a3b8;
+}
+
+/* Right column (create panel) */
+.create-column {
+  align-self: start;
+  position: relative;
+}
+.create-card {
+  background: rgba(12,17,29,0.9);
+  border-radius: 12px;
+  padding: 18px;
+  border: 1px solid rgba(255,255,255,0.03);
+  box-shadow: 0 8px 30px rgba(2,6,23,0.6);
+}
+.create-card h3 {
+  margin: 0 0 12px 0;
+  color: #cbd5e1;
+  font-size: 1.05rem;
+}
+
+/* Form controls */
+.create-form input,
+.create-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.04);
+  color: #e6eef8;
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  font-size: 0.95rem;
+  resize: vertical;
+}
+.create-form textarea { min-height: 120px; }
+
+/* Buttons */
+.create-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+}
+.btn {
+  padding: 8px 14px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-primary {
+  background: #38bdf8;
+  color: #062025;
+  border: none;
+}
+.btn-secondary {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.06);
+  color: #e6eef8;
+}
+
+/* Panel info */
+.panel-info {
+  margin-top: 12px;
+  color: #94a3b8;
+  font-size: 0.9rem;
+}
+
+/* Scrollbar styling (optional, modern browsers) */
+.notes-wrapper::-webkit-scrollbar { width: 10px; }
+.notes-wrapper::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.05);
+  border-radius: 8px;
+}
+
+/* Responsive */
+@media (max-width: 980px) {
+  .dashboard-layout {
+    grid-template-columns: 1fr;
+  }
+  .create-column { order: 2; margin-top: 14px; }
+  .notes-wrapper { max-height: none; }
+}

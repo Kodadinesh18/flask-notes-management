@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Register Page{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/register.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<!-- Register Section -->
+<section class="register-section">
+    <div class="register-card">
+        <h2>Create Your Account</h2>
+        <p>Join NotesManager and organize your notes easily.</p>
+
+        <!-- ✅ Display feedback message (email already registered, etc.) -->
+        {% if info %}
+        <div class="alert alert-warning">
+            {{ info }}
+        </div>
+        {% endif %}
+
+        <form action="/register" method="POST" class="register-form">
+            <div class="form-group">
+                <label for="fullname">Full Name</label>
+                <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Create a password" required>
+            </div>
+
+            <button type="submit" class="btn">Register</button>
+
+            <div class="links">
+                <p>Already have an account? <a href="/login">Login</a></p>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}

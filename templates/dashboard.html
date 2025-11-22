@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - NotesManager{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+
+  <!-- Top header area (small greeting) -->
+  <header class="dashboard-header">
+    <div class="header-left">
+      <h2 class="page-title">My Notes</h2>
+      {% if session.get('verified Login') %}
+        <p class="small-greeting">Welcome back{% if session.get('uname') %}, {{ session.get('uname') }}{% endif %}.</p>
+      {% endif %}
+    </div>
+  </header>
+
+  <div class="dashboard-layout">
+    <!-- Left: notes list -->
+    <section class="notes-column" aria-label="Notes list">
+      <div class="notes-card">
+        <div class="notes-card-header">
+          <h3>All Notes</h3>
+        </div>
+
+        <!-- Scrollable wrapper: notes will scroll inside here -->
+        <div class="notes-wrapper" id="notes-wrapper">
+          {% if notes and notes|length > 0 %}
+            <div class="notes-grid">
+              {%- for note in notes %}
+              <article class="note-item" data-note-id="{{ note.id }}">
+                <div class="note-body">
+                  <h4 class="note-title">{{ note.title or 'Untitled' }}</h4>
+                  <p class="note-text">{{ note.content or '' }}</p>
+                </div>
+
+                <div class="note-footer">
+                  <small class="note-date">
+                    {% if note.created_at %}
+                      {{ note.created_at.strftime('%d %b %Y %I:%M %p') }}
+                    {% else %}
+                      --
+                    {% endif %}
+                  </small>
+
+                  <div class="note-actions">
+                    <a href="{{ url_for('edit_note', note_id=note.id) }}" class="note-action edit">Edit</a>
+                    <a href="{{ url_for('delete_note', note_id=note.id) }}"
+                      class="note-action delete"
+                      onclick="confirmDelete(event)">Delete</a>
+
+                  </div>
+                </div>
+              </article>
+              {%- endfor %}
+            </div>
+          {% else %}
+            <div class="empty-notes">
+              <p>No notes yet. Use the panel on the right to create your first note.</p>
+            </div>
+          {% endif %}
+        </div> <!-- /.notes-wrapper -->
+
+      </div> <!-- /.notes-card -->
+    </section>
+
+    <!-- Right: create / controls panel -->
+    <aside class="create-column" aria-label="Create note">
+      <div class="create-card">
+        <h3>Create a New Note</h3>
+        <form action="{{ url_for('create_note') }}" method="post" class="create-form">
+          <label class="sr-only" for="title">Title</label>
+          <input id="title" name="title" placeholder="Note title (optional)" maxlength="120">
+
+          <label class="sr-only" for="content">Content</label>
+          <textarea id="content" name="content" placeholder="Write your note..." rows="8"></textarea>
+
+          <div class="create-actions">
+            <button type="submit" class="btn btn-primary">Add Note</button>
+            <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Reset</a>
+          </div>
+        </form>
+
+        <!-- small help / info -->
+        <div class="panel-info">
+          <p>Tip: Click <strong>Edit</strong> on a note to update it, or <strong>Delete</strong> to remove it.</p>
+        </div>
+      </div>
+    </aside>
+  </div> <!-- /.dashboard-layout -->
+</div> <!-- /.dashboard-container -->
+<!-- SweetAlert2 -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+function confirmDelete(event) {
+  event.preventDefault();
+
+  // get URL from the clicked link (works with nested children)
+  const anchor = event.currentTarget;
+  const url = anchor.getAttribute('href');
+
+  Swal.fire({
+    title: 'Delete this note?',
+    text: 'This action cannot be undone.',
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonText: 'Yes, delete it',
+    cancelButtonText: 'Cancel',
+    confirmButtonColor: '#ef4444',   // red
+    cancelButtonColor: '#64748b',    // muted
+    background: '#0f1724',           // optional darker background to match theme
+    color: '#e6eef8'                 // optional text color
+  }).then((result) => {
+    if (result.isConfirmed) {
+      // proceed to route (page will reload / redirect as before)
+      window.location.href = url;
+    }
+  });
+}
+</script>
+
+{% endblock %}

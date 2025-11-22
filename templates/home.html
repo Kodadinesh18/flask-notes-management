@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home | Notes Management System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/Home.css') }}">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="logo">NotesManager</div>
+    <ul class="nav-links">
+      <li><a href="/login">Login</a></li>
+      <li><a href="/register">Register</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Welcome to <span>NotesManager</span></h1>
+      <p>Secure. Organized. Accessible — your notes, your way.</p>
+      <a href="/register" class="btn">Get Started</a>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features">
+    <h2>Why Choose NotesManager?</h2>
+    <div class="features-container">
+      <div class="feature-card">
+        <h3>Cloud Sync</h3>
+        <p>Access your notes securely from any device, anytime.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Organized Notes</h3>
+        <p>Tag and categorize notes effortlessly with an intuitive interface.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Strong Security</h3>
+        <p>Your data stays encrypted and safe in the cloud.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to Action -->
+  <section class="cta">
+    <h2>Start Managing Your Notes Today!</h2>
+    <a href="/register" class="btn">Create an Account</a>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 NotesManager by Dinesh Koda. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

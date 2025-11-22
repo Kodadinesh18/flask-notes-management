@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}OTP verification{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="static\css\otpverify.css">
+{% endblock %}
+
+{% block content %}
+
+    <!-- OTP Verification Section -->
+    <section class="register-section">
+        <div class="register-card">
+            <h2>OTP Verification</h2>
+            <p>Please enter the 6-digit OTP sent to your registered email.</p>
+
+            {% if error %}
+                <p style="color: #f87171; font-size: 0.9rem; margin-bottom: 10px;">{{ error }}</p>
+            {% elif msg %}
+                <p style="color: #4ade80; font-size: 0.9rem; margin-bottom: 10px;">{{ msg }}</p>
+            {% endif %}
+
+            <form action="/otpverify" method="POST">
+                <div class="form-group">
+                    <label for="otp">Enter OTP</label>
+                    <input type="text" id="otp" name="otp" maxlength="6" placeholder="Enter your OTP" required>
+                </div>
+                <h2>{{info}}</h2>
+                <button type="submit" class="btn">Verify OTP</button>
+            </form>
+
+            <div class="links">
+                <a href="{{ url_for('login') }}">Back to Login</a>
+            </div>
+        </div>
+    </section>
+{% endblock %}
