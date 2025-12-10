@@ -1,8 +1,11 @@
-from flask import Flask, redirect, url_for, render_template, request, session
-from flask_mail import Mail, Message
-from itsdangerous import URLSafeTimedSerializer, SignatureExpired
-import bcrypt
+from flask import Flask, render_template, redirect, url_for, request, session
 import random
+import smtplib
+from email.mime.text import MIMEText
+from email.mime.multipart import MIMEMultipart
+from itsdangerous import URLSafeTimedSerializer, SignatureExpired
+from database import db
+import bcrypt
 
 from database import db  # your DB connection
 
@@ -11,30 +14,39 @@ app.secret_key = 'notes@22'
 
 s = URLSafeTimedSerializer(app.secret_key)
 
-# ---------------- EMAIL CONFIG ----------------
-app.config['MAIL_SERVER'] = 'smtp.gmail.com'
-app.config['MAIL_PORT'] = 587
-app.config['MAIL_USE_TLS'] = True
-app.config['MAIL_USERNAME'] = 'kodadinesh18@gmail.com'
-app.config['MAIL_PASSWORD'] = 'cmjm tyyz cmuq vlkx'
-app.config['MAIL_DEFAULT_SENDER'] = 'kodadinesh18@gmail.com'
 
-mail = Mail(app)
+SMTP_EMAIL = "kodadinesh18@gmail.com"
+SMTP_PASSWORD = "cmjm tyyz cmuq vlkx"
+SMTP_SERVER = "smtp.gmail.com"
+SMTP_PORT = 587
 
+def send_email(subject, receiver_email, body):
+    try:
+        msg = MIMEMultipart()
+        msg["From"] = SMTP_EMAIL
+        msg["To"] = receiver_email
+        msg["Subject"] = subject
+
+        msg.attach(MIMEText(body, "plain"))
+
+        server = smtplib.SMTP(SMTP_SERVER, SMTP_PORT)
+        server.starttls()
+        server.login(SMTP_EMAIL, SMTP_PASSWORD)
+        server.sendmail(SMTP_EMAIL, receiver_email, msg.as_string())
+        server.quit()
+
+        return True
+    except Exception as e:
+        print("Email Error:", e)
+        return False
 
 def generate_otp():
     return str(random.randint(100000, 999999))
 
 
 def send_otp_email(name, email, otp):
-    try:
-        msg = Message('OTP Verification', recipients=[email])
-        msg.body = f"Hello {name},\n\nYour OTP for login is: {otp}\n\nDo not share this with anyone."
-        mail.send(msg)
-        return True
-    except Exception as e:
-        print("Error sending email:", e)
-        return False
+    body = f"Hello {name}!\n\nYour OTP is: {otp}\n\n- Notes Management System"
+    return send_email("OTP Verification", email, body)
 
 
 @app.route('/')
